@@ -1,0 +1,35 @@
+# Cloudflare configuration for Stadium Economics Tracker
+name = "stadium-economics"
+main = "src/worker.ts"
+compatibility_date = "2024-09-25"
+compatibility_flags = ["nodejs_compat"]
+
+# Cloudflare Pages integration
+pages_build_output_dir = "./dist"
+
+# Environment variables
+[vars]
+ENVIRONMENT = "production"
+
+# D1 Database binding
+[[d1_databases]]
+binding = "DB" # Available in your Worker as env.DB
+database_name = "stadium-economics"
+database_id = "placeholder-for-actual-database-id"
+
+# Development configuration
+[env.development]
+name = "stadium-economics-dev"
+
+# Production configuration
+[env.production]
+name = "stadium-economics-prod"
+
+# Worker configuration
+[build]
+command = ""
+
+# Routes for the worker (API endpoints)
+routes = [
+  { pattern = "*/api/*", custom_domain = false }
+]
